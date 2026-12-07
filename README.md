@@ -1,18 +1,16 @@
 # CS2 Bot Docs
 
-VitePress guides for BotController, BotHider and BotVision.
+### [Visit the docs site](https://xbribo.github.io/docs/)
 
-## Local preview
+Guides and API examples for [BotController](https://xbribo.github.io/docs/controller/), [BotHider](https://xbribo.github.io/docs/hider/) and [BotVision](https://xbribo.github.io/docs/vision/).
+
+## Building
 
 ```sh
 npm ci
 npm run docs:dev
 ```
 
-English pages live in `site/`. Chinese pages live in `site/zh/`.
+Run `npm run docs:build` to build the static site. Pushes to `main` deploy it to GitHub Pages.
 
-## GitHub Pages
-
-Set **Settings → Pages → Source** to **GitHub Actions**. A push to `main` builds and deploys the site. The workflow reads the site path from Pages.
-
-The theme uses the [Geode Docs](https://github.com/geode-sdk/docs) palette. Its [MIT license](site/.vitepress/theme/geode/LICENSE) is included.
+The theme uses the [Geode Docs](https://github.com/geode-sdk/docs) palette under its [MIT license](site/.vitepress/theme/geode/LICENSE).
