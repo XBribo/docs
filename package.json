@@ -1,0 +1,14 @@
+{
+  "name": "cs2-bot-docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "docs:dev": "vitepress dev site --host 127.0.0.1",
+    "docs:build": "vitepress build site",
+    "docs:preview": "vitepress preview site --host 127.0.0.1"
+  },
+  "devDependencies": {
+    "minisearch": "7.2.0",
+    "vitepress": "1.6.4"
+  }
+}
