@@ -9,8 +9,6 @@ outline: false
 
 ## 快速入门 {#getting-started}
 
-安装后在服务器控制台运行对应的检查命令。
-
 | 我想…… | 安装指南 | 检查命令 | 第一个示例 |
 | --- | --- | --- | --- |
 | 让机器人重复玩家的动作 | [BotController](./controller/) | `bc_status` | [录制并回放路线](./controller/recording#chat-commands) |

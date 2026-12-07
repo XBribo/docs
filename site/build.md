@@ -7,7 +7,7 @@ The build scripts run on Windows. Prebuilt packages are in the [installation gui
 - **All builds:** Install Git and PowerShell 7. Open `pwsh` for the commands below.
 - **Windows target:** Install Visual Studio 2026 with *Desktop development with C++* and [CMake 4.2 or newer](https://cmake.org/cmake/help/latest/generator/Visual%20Studio%2018%202026.html) for the default generator.
 - **Linux target:** Install WSL with Ubuntu 24.04. Inside Ubuntu, install `git`, `cmake` and `build-essential`.
-- **BotController and BotHider:** Install the .NET 10 SDK on Windows for their C# providers. BotVision has no managed build.
+- **BotController and BotHider:** Install the .NET 10 SDK on Windows for their C# providers.
 
 ## 2. Clone one repository {#clone}
 
@@ -23,7 +23,7 @@ Existing checkouts use `git submodule update --init --recursive`.
 
 ## 3. Build for the server OS {#build}
 
-For a **Windows server**, all three repositories use the same Release build command:
+For a Windows server:
 
 ```powershell
 .\build.ps1 -Windows
@@ -31,16 +31,18 @@ For a **Windows server**, all three repositories use the same Release build comm
 
 Linux builds run in WSL. BotController and BotVision use `.\build.ps1 -Linux`. BotHider uses `.\build.ps1 -Linux -CSharp`.
 
-A WSL build targets the libraries in your distribution. For a redistributable Linux binary, follow the repository’s CI build in the Steam Runtime 3 (Sniper) SDK.
+For Linux releases, build in the Steam Runtime 3 (Sniper) SDK used by CI.
 
 ## 4. Load the build {#verify}
 
-Install the server dependencies from the linked setup guide first. Pick `dist/windows/` or `dist/linux/` for the server OS. Merge its `addons/` into `game/csgo/` on the test server.
+Install the dependencies in your plugin’s setup guide. Merge `addons/` from `dist/windows/` or `dist/linux/` into the server’s `game/csgo/`.
 
-| Setup guide | What else to copy | Server console check |
-| --- | --- | --- |
-| [BotController](./controller/) | Merge `addons/` from **one** matching provider: `dist/CounterStrikeSharp/` or `dist/SwiftlyS2/`. | `bc_status` |
-| [BotHider](./hider/) | Nothing else. The commands above include the provider in the platform package. | `bh_status` |
-| [BotVision](./vision/) | Nothing else. The platform package is native only. | `bv_status` |
+For BotController, also merge `addons/` from the provider your server uses: `dist/CounterStrikeSharp/` or `dist/SwiftlyS2/`.
 
-Restart the server and run its status command.
+Restart the server and run the status command in its console:
+
+| Plugin | Status command |
+| --- | --- |
+| [BotController](./controller/) | `bc_status` |
+| [BotHider](./hider/) | `bh_status` |
+| [BotVision](./vision/) | `bv_status` |

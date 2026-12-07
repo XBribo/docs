@@ -17,7 +17,7 @@ Edit `game/csgo/addons/BotHider/config.json`.
 | --- | --- | --- |
 | `identity_mode` | `"player"` | Show bots as players. Use `"bot"` to keep the bot tag. |
 | `fake_ping.enabled` | `true` | Show simulated ping. The default range is 20–90 ms. |
-| `commands.require_permissions` | `false` | Set to `true` on public servers to restrict player access to management commands. |
+| `commands.require_permissions` | `false` | Require admin permission for player-issued management commands. |
 
 The default permission is `@bothider/admin`. The server console and RCON retain access.
 
@@ -25,7 +25,7 @@ The default permission is `@bothider/admin`. The server console and RCON retain 
 
 ## Commands {#commands}
 
-In `bot_info.json`, key each entry by a unique Steam account ID and set at least `player_name`. Restart the server and run `bh_namesource 1` to apply configured names to new bots. When no entries remain, additional bots keep their normal appearance.
+In `bot_info.json`, key each entry by a unique Steam account ID and set at least `player_name`. Restart the server and run `bh_namesource 1` to apply configured names to new bots.
 
 | Command | Effect |
 | --- | --- |

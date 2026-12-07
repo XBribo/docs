@@ -10,7 +10,7 @@ These interfaces use player slots (0–63). See the [examples](../examples/) for
 | --- | --- | --- |
 | Check an aim lock | `IsLocked(slot, LockKind.Aim)` | Whether aim is locked. For weapon slots, use `GetWeaponLock(slot)`. |
 | Read recording progress | `RecordedTickCount(slot)` | Number of recorded frames currently retained. |
-| Read a recent clip | `GetClip(slot, frames)` | A clip without stopping recording, or `null` if no frame is complete. |
+| Read a recent clip | `GetClip(slot, frames)` | A snapshot of completed frames, or `null` if empty. |
 | Check playback | `IsReplaying(slot)` | Whether the slot is replaying. |
 
 [Recording modes and clip metadata](../controller/recording#recording-api) · [Full interface declaration](https://github.com/XBribo/CS2-Bot-Controller/blob/main/csharp/BotControllerApi/IBotControllerApi.cs)
@@ -21,7 +21,7 @@ These interfaces use player slots (0–63). See the [examples](../examples/) for
 
 | Task | Call | Result |
 | --- | --- | --- |
-| List managed bots | `GetManagedSlots()` | Current slot array. Slots can be reused after disconnect. |
+| List managed bots | `GetManagedSlots()` | Current managed slots. |
 | Read the applied name | `GetPersonaName(slot)` | Persona name string. |
 | Set a name | `SetPersonaName(slot, name)` | Whether the change was accepted. Names are limited to 31 UTF-8 bytes. |
 | Check the avatar override | `HasBotAvatar(slot)` | Whether the current identity has an avatar override. |

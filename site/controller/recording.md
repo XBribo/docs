@@ -23,7 +23,7 @@ Register the target pawn with `SetReplayPawn`. To replay a clip, call `LoadRepla
 | `StartRecord(slot, RecordStart.KeepLast(n))` | Keep a rolling window of n frames. Stopping discards the window. |
 | `StartRecord(slot, RecordStart.StopAfter(n))` | Stop after n frames and retain the clip. |
 | `StartRecord(slot, RecordStart.FromBuffer(n))` | Switch to normal recording, carrying over up to n frames. |
-| `GetClip(slot, n)` | Copy up to the last n completed frames without changing modes. Omit n for all frames. Returns `null` when no frame is complete. |
+| `GetClip(slot, n)` | Snapshot the last `n` completed frames. Omit `n` for all frames. An empty recording returns `null`. |
 | `ToBuffer(slot, n)` | Return the full normal recording and continue rolling with up to the last n frames. |
 
 ## Matching clips

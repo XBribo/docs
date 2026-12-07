@@ -23,7 +23,7 @@
 | `StartRecord(slot, RecordStart.KeepLast(n))` | 滚动保留最近 n 帧，停止后丢弃窗口。 |
 | `StartRecord(slot, RecordStart.StopAfter(n))` | 录满 n 帧后自动停止，保留片段。 |
 | `StartRecord(slot, RecordStart.FromBuffer(n))` | 滚动转普通，带入最近最多 n 帧。 |
-| `GetClip(slot, n)` | 复制最近最多 n 个已完成帧，不改变模式。省略 n 取全部；无帧时返回 `null`。 |
+| `GetClip(slot, n)` | 取最近 `n` 个已完成帧的快照。省略 `n` 取全部；录像为空时返回 `null`。 |
 | `ToBuffer(slot, n)` | 返回完整普通录像，并以最近最多 n 帧继续滚动录制。 |
 
 ## 对齐片段 {#matching-clips}

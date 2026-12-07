@@ -25,7 +25,7 @@ if (api.GetBotProfile(slot, out var profile))
 }
 ```
 
-The profile name can differ from the scoreboard name. Reaction time is in seconds.
+`ReactionTime` is in seconds.
 
 ## Change skill {#skill}
 

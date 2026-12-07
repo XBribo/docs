@@ -25,7 +25,7 @@ if (api.GetBotProfile(slot, out var profile))
 }
 ```
 
-档案名称和记分板昵称可以不同。反应时间以秒为单位。
+`ReactionTime` 的单位是秒。
 
 ## 调整技能值 {#skill}
 

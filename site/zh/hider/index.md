@@ -17,7 +17,7 @@ BotHider 管理机器人的名称、头像、准星和记分板外观。
 | --- | --- | --- |
 | `identity_mode` | `"player"` | 显示为玩家；`"bot"` 保留机器人标签。 |
 | `fake_ping.enabled` | `true` | 显示模拟延迟，默认范围 20–90 ms。 |
-| `commands.require_permissions` | `false` | 公共服务器建议设为 `true`，限制玩家执行管理命令。 |
+| `commands.require_permissions` | `false` | 玩家执行管理命令时需要管理员权限。 |
 
 默认权限为 `@bothider/admin`。服务器控制台和 RCON 保留权限。
 
@@ -25,7 +25,7 @@ BotHider 管理机器人的名称、头像、准星和记分板外观。
 
 ## 命令 {#commands}
 
-在同目录的 `bot_info.json` 中按 Steam 账户 ID 配置身份。每项使用唯一 ID，至少填写 `player_name`。修改后重启，再用 `bh_namesource 1` 让新机器人使用配置名称。没有空闲条目时，新机器人保留原外观。
+在同目录的 `bot_info.json` 中按 Steam 账户 ID 配置身份。每项使用唯一 ID，至少填写 `player_name`。修改后重启，再用 `bh_namesource 1` 让新机器人使用配置名称。
 
 | 命令 | 作用 |
 | --- | --- |

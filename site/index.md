@@ -9,8 +9,6 @@ outline: false
 
 ## Getting Started {#getting-started}
 
-Each setup guide includes a server console check.
-
 | I want to… | Setup guide | Console check | First example |
 | --- | --- | --- | --- |
 | Make a bot repeat a player’s movements | [BotController](./controller/) | `bc_status` | [Record and replay a route](./controller/recording#chat-commands) |

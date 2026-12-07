@@ -8,11 +8,11 @@ Use `bv_test_los` to measure smoke along a line and check whether it reaches the
 bv_test_los [fromX fromY fromZ] x y z [he]
 ```
 
-Living players can omit the start point to measure from their viewpoint. Keep both endpoints fixed when comparing readings before and after a blast.
+Living players can omit the start point to measure from their viewpoint.
 
 | Field | Meaning |
 | --- | --- |
-| `raw` | Total density along the line. Cells and overlapping smoke clouds add up, so values above 1 are normal. |
+| `raw` | Sum of densities from all smoke cells along the line. |
 | `blocked` | In a default query, density after HE and bullet effects is positive and reaches the global threshold. |
 | `he_only` | With the `he` argument, this is the native sample with HE effects but no bullet holes. |
 | `removed` | Density removed by HE: `raw - he_only`. |
@@ -25,10 +25,10 @@ For HE to affect a smoke cloud, the cloud must be over 0.4 seconds old, with a c
 
 ## Compare smoke readings {#compare-smoke-readings}
 
-Pick a line through smoke. Substitute map coordinates for both endpoints below. Run the command before and after an HE detonation without changing those coordinates.
+Choose two map points on opposite sides of the smoke. Query the same line before and after the HE detonates:
 
 ```text
 bv_test_los fromX fromY fromZ x y z he
 ```
 
-`removed` measures density removed by the blast. Use the default query’s `blocked` field to check visibility.
+Compare the two `removed` readings.
