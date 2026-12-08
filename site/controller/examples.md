@@ -6,7 +6,7 @@ Read a bot’s profile, control its movement or replay a recorded route.
 
 ## Get the API {#setup}
 
-Resolve `botcontroller:api` after plugins load. Use the game thread. `slot` is the bot’s player slot.
+In `OnAllPluginsLoaded`, get the API on the game thread. Import `BotControllerApi` and `CounterStrikeSharp.API.Core.Capabilities`.
 
 ```csharp
 var api = new PluginCapability<IBotControllerApi>("botcontroller:api").Get();
@@ -45,7 +45,7 @@ Skill ranges from 0 to 1.
 api.Lock(slot, LockKind.Aim);
 ```
 
-`Unlock(slot, LockKind.Aim)` releases the aim lock. `LockKind.All` pauses the bot’s AI.
+`Unlock(slot, LockKind.Aim)` releases the aim lock. `LockKind.All` pauses the bot’s AI. Use `LockTarget.Slot1` through `LockTarget.Slot5` to lock a weapon slot.
 
 ## Buy a flashbang each round {#buy}
 
@@ -53,7 +53,7 @@ api.Lock(slot, LockKind.Aim);
 api.SetBuyPlan(slot, "flashbang");
 ```
 
-`ClearBuyPlan(slot)` restores normal buying. `SetRoundBuyPlan` sets a plan for one round.
+`SetRoundBuyPlan` applies to one round. `ClearBuyPlan(slot)` restores normal buying.
 
 ## Switch weapons {#weapon}
 
@@ -70,7 +70,7 @@ if (api.BotActiveWeaponDef(slot) != defIndex)
 api.InjectUsercmd(slot, (ulong)PlayerButtons.Jump);
 ```
 
-A jump lasts one command. Use the movement token to stop walking.
+Keep the token to stop the movement later:
 
 ```csharp
 var token = api.StartUsercmdMovement(slot, forwardMove: 1, leftMove: 0);

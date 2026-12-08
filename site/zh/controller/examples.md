@@ -6,7 +6,7 @@
 
 ## 获取接口 {#setup}
 
-插件加载后获取 `botcontroller:api`。在游戏线程调用。`slot` 是玩家槽位。
+在游戏线程的 `OnAllPluginsLoaded` 中获取接口。引入 `BotControllerApi` 和 `CounterStrikeSharp.API.Core.Capabilities`。
 
 ```csharp
 var api = new PluginCapability<IBotControllerApi>("botcontroller:api").Get();
@@ -45,7 +45,7 @@ api.SetBotProfile(slot, new BotProfilePatch
 api.Lock(slot, LockKind.Aim);
 ```
 
-`Unlock(slot, LockKind.Aim)` 解除瞄准锁。`LockKind.All` 暂停机器人 AI。
+`Unlock(slot, LockKind.Aim)` 解除瞄准锁。`LockKind.All` 暂停机器人 AI。用 `LockTarget.Slot1` 至 `LockTarget.Slot5` 锁定武器槽。
 
 ## 每回合购买闪光弹 {#buy}
 
@@ -53,7 +53,7 @@ api.Lock(slot, LockKind.Aim);
 api.SetBuyPlan(slot, "flashbang");
 ```
 
-`ClearBuyPlan(slot)` 恢复默认购买行为。`SetRoundBuyPlan` 只设置本回合的计划。
+`SetRoundBuyPlan` 只设置本回合。`ClearBuyPlan(slot)` 恢复默认购买。
 
 ## 切换武器 {#weapon}
 
@@ -70,7 +70,7 @@ if (api.BotActiveWeaponDef(slot) != defIndex)
 api.InjectUsercmd(slot, (ulong)PlayerButtons.Jump);
 ```
 
-跳跃持续一条玩家指令。用移动令牌停止行走。
+保留令牌，稍后用它停止移动：
 
 ```csharp
 var token = api.StartUsercmdMovement(slot, forwardMove: 1, leftMove: 0);

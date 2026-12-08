@@ -9,6 +9,8 @@ Manage bot names, avatars, crosshairs, and scoreboard appearance.
 3. Merge the package’s `addons/` folder into `game/csgo/`.
 4. Restart the server and run `bh_status` in the server console.
 
+<span id="build"></span>[Build from source](../build#build)
+
 ## Configuration
 
 Edit `game/csgo/addons/BotHider/config.json`.

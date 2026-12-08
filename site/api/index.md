@@ -1,6 +1,6 @@
 # API reference
 
-These interfaces use player slots (0–63). See the [examples](../examples/) for common tasks.
+`slot` is a player slot (0–63), `CCSPlayerController.Slot` in CounterStrikeSharp. In CounterStrikeSharp, `Get()` throws `KeyNotFoundException` for an unregistered capability.
 
 ## BotController {#botcontroller}
 
@@ -12,20 +12,16 @@ These interfaces use player slots (0–63). See the [examples](../examples/) for
 | Read recording progress | `RecordedTickCount(slot)` | Number of recorded frames currently retained. |
 | Read a recent clip | `GetClip(slot, frames)` | A snapshot of completed frames, or `null` if empty. |
 | Check playback | `IsReplaying(slot)` | Whether the slot is replaying. |
+| Read a buy plan | `BuyPlanItemCount(slot)` | Item count; `0` for a skipped or empty plan, `-1` for no plan. |
+| Inject buttons | `InjectUsercmd` | Takes an `IN_*` mask. Duration `0` lasts one command. Returns a positive token or `-1` on failure. |
+| Start movement or suppress input | `StartUsercmdMovement`, `StartUsercmdSuppression` | Both return cancellation tokens. Movement is clamped to `[-1, 1]`. |
 
 [Recording modes and clip metadata](../controller/recording#recording-api) · [Full interface declaration](https://github.com/XBribo/CS2-Bot-Controller/blob/main/csharp/BotControllerApi/IBotControllerApi.cs)
 
 ## BotHider {#bothider}
 
-`IBotHiderApi` · Key: `bothider:api` · CounterStrikeSharp. Call on the game thread. [Resolve the interface](../hider/identity#counterstrikesharp-integration).
+`IBotHiderApi` · `bothider:api` · CounterStrikeSharp
 
-| Task | Call | Result |
-| --- | --- | --- |
-| List managed bots | `GetManagedSlots()` | Current managed slots. |
-| Read the applied name | `GetPersonaName(slot)` | Persona name string. |
-| Set a name | `SetPersonaName(slot, name)` | Whether the change was accepted. Names are limited to 31 UTF-8 bytes. |
-| Check the avatar override | `HasBotAvatar(slot)` | Whether the current identity has an avatar override. |
-
-[Full interface declaration](https://github.com/XBribo/CS2-Bot-Hider/blob/main/csharp/BotHiderApi/IBotHiderApi.cs)
+[Integration](../hider/identity#counterstrikesharp-integration) · [Identity updates](../hider/identity#updates) · [Examples](../hider/examples) · [Interface declaration](https://github.com/XBribo/CS2-Bot-Hider/blob/main/csharp/BotHiderApi/IBotHiderApi.cs)
 
 For BotVision, see [console commands](../vision/) and [smoke queries](../vision/smoke).

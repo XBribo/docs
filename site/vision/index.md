@@ -28,3 +28,13 @@ Edit `game/csgo/addons/BotVision/config.json`. Console changes last until restar
 
 - `bv_bot_density [slot [value]]` reads or sets a bot’s threshold. Pass `-1` to restore the global value.
 - `bv_reveal add <slot>` lets bots see a player through smoke. Use `remove <slot>` to undo, `list` to inspect, or `clear` to reset.
+
+## Smoke regression tests {#tests}
+
+Run from the BotVision repository root:
+
+```sh
+cmake -S . -B build -DBOT_VISION_BUILD_TESTS=ON
+cmake --build build --config Release --target smoke_he_tests
+ctest --test-dir build -C Release --output-on-failure
+```

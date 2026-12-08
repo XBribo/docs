@@ -9,6 +9,8 @@ BotController 让机器人回放玩家的移动，也能暂停 AI、锁定瞄准
 3. 将两个包中的 `addons/` 合并到 `game/csgo/`。
 4. 重启服务器，在服务器控制台运行 `bc_status`。
 
+<span id="build"></span>[从源码编译](../build#build)
+
 ## 命令 {#commands}
 
 玩家槽位为 0–63，武器槽为 `slot1` 至 `slot5`。
@@ -25,9 +27,23 @@ BotController 让机器人回放玩家的移动，也能暂停 AI、锁定瞄准
 
 ## 插件接入 {#plugin-integration}
 
-引用同版本的 `BotControllerApi.dll`，项目引用设置 `Private=false`。两个框架使用同一个接口键：`botcontroller:api`。
+将 `HintPath` 指向对应框架的 DLL，`Private` 设为 `false`。
 
-- **CounterStrikeSharp**：在 `OnAllPluginsLoaded` 获取 `PluginCapability<IBotControllerApi>`。
-- **SwiftlyS2**：在 `UseSharedInterface` 调用 `TryGetSharedInterface<IBotControllerApi>`。
+| 框架 | 契约路径 |
+| --- | --- |
+| CounterStrikeSharp | `addons/counterstrikesharp/shared/BotControllerApi/BotControllerApi.dll` |
+| SwiftlyS2 | `addons/swiftlys2/plugins/BotControllerImplSW2/resources/exports/BotControllerApi.dll` |
 
-提供方卸载时释放接口引用。[源码接口](https://github.com/XBribo/CS2-Bot-Controller/blob/main/csharp/BotControllerApi/IBotControllerApi.cs)
+参见 [CounterStrikeSharp 示例](./examples#setup)。SwiftlyS2 引入 `BotControllerApi` 和 `SwiftlyS2.Shared`：
+
+```csharp
+private IBotControllerApi? _bots;
+
+public override void UseSharedInterface(IInterfaceManager interfaces)
+{
+    _bots = interfaces.TryGetSharedInterface<IBotControllerApi>("botcontroller:api", out var api)
+        ? api : null;
+}
+```
+
+提供方卸载时释放引用。[接口与类型](https://github.com/XBribo/CS2-Bot-Controller/tree/main/csharp/BotControllerApi)

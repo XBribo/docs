@@ -23,15 +23,17 @@ cd $repo
 
 ## 3. 按服务器平台编译 {#build}
 
-Windows 服务器：
-
-```powershell
-.\build.ps1 -Windows
-```
-
-Linux 目标在 WSL 中编译。BotController 和 BotVision 使用 `.\build.ps1 -Linux`。BotHider 使用 `.\build.ps1 -Linux -CSharp`。
+| 服务器 | 命令 |
+| --- | --- |
+| Windows | `.\build.ps1 -Windows` |
+| Linux（WSL） | `.\build.ps1 -Linux` |
 
 分发 Linux 版本时，使用 CI 的 Steam Runtime 3（Sniper）SDK 编译。
+
+BotController 和 BotHider 默认同时编译原生和 C# 组件。
+
+- 只编译 C#：`.\build.ps1 -CSharp`。
+- 只编译原生包：在平台命令后添加 `-SkipCsharp`。
 
 ## 4. 加载并验证 {#verify}
 

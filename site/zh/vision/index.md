@@ -28,3 +28,13 @@ BotVision 判断烟雾是否遮挡机器人的视线。插件模式会计入子�
 
 - `bv_bot_density [slot [value]]` 查询或设置单个机器人的阈值。传 `-1` 恢复全局阈值。
 - `bv_reveal add <slot>` 让机器人隔烟看见指定玩家。`remove <slot>` 撤销，`list` 查看，`clear` 清空。
+
+## 烟雾回归测试 {#tests}
+
+在 BotVision 仓库根目录运行：
+
+```sh
+cmake -S . -B build -DBOT_VISION_BUILD_TESTS=ON
+cmake --build build --config Release --target smoke_he_tests
+ctest --test-dir build -C Release --output-on-failure
+```

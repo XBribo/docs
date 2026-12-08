@@ -11,13 +11,16 @@
 
 ## 接入 CounterStrikeSharp {#counterstrikesharp-integration}
 
-引用 `BotHiderApi.dll` 并设置 `Private=false`。在 `OnAllPluginsLoaded` 解析 `bothider:api`，在游戏线程调用 `IBotHiderApi`。提供方重新加载后，再次获取接口。
+将 `HintPath` 指向 `addons/counterstrikesharp/shared/BotHiderApi/BotHiderApi.dll`，`Private` 设为 `false`。`BotHiderImpl` 重新加载后[重新获取接口](./examples#setup)。
 
-| 任务 | 接口 |
+## 身份更新 {#updates}
+
+设置方法返回是否接受修改。记分板刷新时显示结果。
+
+| 字段 | 行为 |
 | --- | --- |
-| 找到受管理机器人 | `GetManagedSlots()`、`IsManagedBot(slot)`。 |
-| 查询身份 | `GetPersonaName(slot)`、`GetBotSteamId(slot)`。 |
-| 更新身份 | `SetPersonaName`、`SetBotSteamId`；SteamID64 必须非零且未占用。 |
-| 更新头像 | `SetBotAvatar(slot, pngPath)`；传 `"0"` 清除。 |
-
-`SetBotAvatar` 返回 `true` 表示 PNG 已进入读取队列。[完整接口](https://github.com/XBribo/CS2-Bot-Hider/blob/main/csharp/BotHiderApi/IBotHiderApi.cs)
+| 槽位 | `IsManagedBot(slot)` 判断归属。`IsBot` 也包括未受管的机器人。断线后槽位可复用。 |
+| 名称 | `SetPersonaName` 接受非空名称，最多保留 31 个 UTF-8 字节。 |
+| SteamID64 | `SetBotSteamId` 将当前 ID 更换为未占用的非零 ID。 |
+| 头像 | 传入 PNG 时，`SetBotAvatar` 返回 `true` 表示读取已排队，每个槽位限一个请求。图片有效且槽位仍属于同一机器人时才替换头像。`HasBotAvatar` 查询当前 SteamID64 是否已应用头像。 |
+| 显示模式 | `Player` 依赖换图钩子，钩子不可用时使用 `Bot`。 |

@@ -15,8 +15,6 @@
 
 ## 使用录制 API {#recording-api}
 
-先用 `SetReplayPawn` 注册目标。回放时调用 `LoadReplay(slot, clip)`，再调用 `StartReplay(slot)`。
-
 | 调用 | 行为 |
 | --- | --- |
 | `StartRecord(slot)` | 普通录制，直到主动停止。 |
@@ -28,6 +26,12 @@
 
 ## 对齐片段 {#matching-clips}
 
+`GetClip` 和 `ToBuffer` 返回的 `clip.Metadata` 包含以下字段：
+
 - `SessionId`：标识一次录制，模式切换不变。只在同一次原生插件加载期间有效。
 - `FirstFrameIndex`：片段首帧在会话内的零基序号。用 `(SessionId, FirstFrameIndex + i)` 识别重叠帧。
 - `ServerTicks[i]`：第 i 帧的服务器 tick，用于对齐游戏事件。`-1` 表示未知。
+
+## 回放 {#playback}
+
+用 `SetReplayPawn` 注册目标，用 `LoadReplay` 加载片段，再调用 `StartReplay`。回放会清除已注入的输入，并在结束前屏蔽新的输入注入。

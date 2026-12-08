@@ -23,15 +23,17 @@ Existing checkouts use `git submodule update --init --recursive`.
 
 ## 3. Build for the server OS {#build}
 
-For a Windows server:
-
-```powershell
-.\build.ps1 -Windows
-```
-
-Linux builds run in WSL. BotController and BotVision use `.\build.ps1 -Linux`. BotHider uses `.\build.ps1 -Linux -CSharp`.
+| Server | Command |
+| --- | --- |
+| Windows | `.\build.ps1 -Windows` |
+| Linux (WSL) | `.\build.ps1 -Linux` |
 
 For Linux releases, build in the Steam Runtime 3 (Sniper) SDK used by CI.
+
+BotController and BotHider include C# by default.
+
+- Build only C#: `.\build.ps1 -CSharp`.
+- Build only the native package: add `-SkipCsharp` to the platform command.
 
 ## 4. Load the build {#verify}
 

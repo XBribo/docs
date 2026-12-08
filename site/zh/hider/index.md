@@ -9,6 +9,8 @@ BotHider 管理机器人的名称、头像、准星和记分板外观。
 3. 将包中的 `addons/` 合并到 `game/csgo/`。
 4. 重启服务器，在服务器控制台运行 `bh_status`。
 
+<span id="build"></span>[从源码编译](../build#build)
+
 ## 配置 {#configuration}
 
 编辑 `game/csgo/addons/BotHider/config.json`。

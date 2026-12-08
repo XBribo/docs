@@ -6,7 +6,7 @@
 
 ## 获取接口 {#setup}
 
-插件加载后获取 `bothider:api`。在游戏线程调用。`slot` 是玩家槽位。
+在游戏线程的 `OnAllPluginsLoaded` 中获取接口。引入 `BotHiderApi` 和 `CounterStrikeSharp.API.Core.Capabilities`。
 
 ```csharp
 var api = new PluginCapability<IBotHiderApi>("bothider:api").Get();
@@ -31,23 +31,18 @@ if (api.IsManagedBot(slot))
 
 ```csharp
 api.SetPersonaName(slot, "Practice Bot");
-```
-
-名称最长为 31 个 UTF-8 字节。更换身份时，传入尚未使用的非零 SteamID64：
-
-```csharp
 api.SetBotSteamId(slot, steamId64);
 ```
 
 ## 更换机器人头像 {#avatar}
 
-将 `practice.png` 放入 `game/csgo/addons/avatars/`。PNG 大小上限为 16 KiB。
+传入[头像目录](./identity#change-an-avatar)中的 PNG 文件名或完整路径。
 
 ```csharp
 api.SetBotAvatar(slot, "practice.png");
 ```
 
-头像异步加载。`HasBotAvatar(slot)` 查询当前是否已应用头像。向 `SetBotAvatar` 传入 `"0"` 可恢复原头像。
+传入 `"0"` 清除头像。
 
 ## 复制准星 {#crosshair}
 
@@ -56,7 +51,7 @@ var code = api.GetCrosshairCode(source);
 api.SetCrosshairCode(target, code);
 ```
 
-`source` 和 `target` 是两个受管机器人的槽位。分享码 `"0"` 清除目标准星。
+`source` 和 `target` 是两个受管机器人的槽位。空字符串或 `"0"` 清除目标准星。
 
 ## 复制记分板徽章 {#flair}
 
@@ -65,7 +60,7 @@ var badge = api.GetScoreboardFlair(source);
 api.SetScoreboardFlair(target, badge);
 ```
 
-徽章编号 `0` 表示清除。
+徽章编号范围为 0–65535。`0` 清除徽章。
 
 ## 显示机器人标签 {#mode}
 
@@ -73,7 +68,7 @@ api.SetScoreboardFlair(target, badge);
 api.SetIdentityMode(BotIdentityMode.Bot);
 ```
 
-这个设置对所有受管机器人生效。`BotIdentityMode.Player` 恢复玩家显示模式。
+所有受管机器人都会显示机器人标签。用 `BotIdentityMode.Player` 切回玩家显示。
 
 ## 使用配置中的名称 {#names}
 

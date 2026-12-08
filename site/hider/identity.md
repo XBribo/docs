@@ -11,13 +11,16 @@ Put a PNG of up to **16 KiB** in `game/csgo/addons/avatars/`. Find the bot’s p
 
 ## CounterStrikeSharp integration
 
-Reference `BotHiderApi.dll` with `Private=false`. Resolve `bothider:api` in `OnAllPluginsLoaded` and call `IBotHiderApi` on the game thread. Resolve it again after the provider reloads.
+Set `HintPath` to `addons/counterstrikesharp/shared/BotHiderApi/BotHiderApi.dll` and `Private` to `false`. [Get the API](./examples#setup) again when `BotHiderImpl` reloads.
 
-| Task | API |
+## Identity updates {#updates}
+
+Setters report acceptance. Scoreboard changes appear on refresh.
+
+| Field | Behavior |
 | --- | --- |
-| Find managed bots | Use `GetManagedSlots()` or `IsManagedBot(slot)`. |
-| Read identity | `GetPersonaName(slot)`, `GetBotSteamId(slot)`. |
-| Update identity | `SetPersonaName`, `SetBotSteamId`. The SteamID64 must be nonzero and unused. |
-| Update avatar | `SetBotAvatar(slot, pngPath)`. Pass `"0"` to clear. |
-
-`SetBotAvatar` returns `true` when the PNG read is queued. [Interface definition](https://github.com/XBribo/CS2-Bot-Hider/blob/main/csharp/BotHiderApi/IBotHiderApi.cs)
+| Slot | `IsManagedBot(slot)` checks ownership. `IsBot` includes unmanaged bots. Slots can be reused after disconnect. |
+| Name | `SetPersonaName` accepts a nonempty name and trims it to 31 UTF-8 bytes. |
+| SteamID64 | `SetBotSteamId` replaces the current ID with an unused, nonzero ID. |
+| Avatar | For PNGs, `SetBotAvatar` returns `true` when queued (one read per slot). A valid PNG replaces the avatar if the slot still belongs to the same bot. `HasBotAvatar` checks the current SteamID64. |
+| Display mode | `Player` uses the change-level hook; `Bot` is the fallback. |

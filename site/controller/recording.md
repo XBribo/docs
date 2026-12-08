@@ -15,8 +15,6 @@ Wait for the save confirmation before starting replay.
 
 ## Recording API
 
-Register the target pawn with `SetReplayPawn`. To replay a clip, call `LoadReplay(slot, clip)` and then `StartReplay(slot)`.
-
 | Call | Behavior |
 | --- | --- |
 | `StartRecord(slot)` | Record until stopped. |
@@ -28,6 +26,12 @@ Register the target pawn with `SetReplayPawn`. To replay a clip, call `LoadRepla
 
 ## Matching clips
 
+`GetClip` and `ToBuffer` return these fields in `clip.Metadata`:
+
 - `SessionId` identifies one recording during one native plugin load. Switching modes preserves it.
 - `FirstFrameIndex` is the zero-based session index of the first frame. Use `(SessionId, FirstFrameIndex + i)` to match frames across overlapping clips.
 - `ServerTicks[i]` is the server tick captured for frame i. Use it to match game events. A value of `-1` means unavailable.
+
+## Playback {#playback}
+
+Register the pawn with `SetReplayPawn`, load the clip with `LoadReplay`, then call `StartReplay`. Replay clears active input injections and blocks new ones until it ends.
